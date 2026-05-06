@@ -11,7 +11,7 @@
 */
 #include <vector>
 #include <string>
-
+#include <cmath>
 #include <string>
 #include <iostream>
 #include <cstdlib>
@@ -107,6 +107,7 @@ void updatePlayer(Rectangle &player, bool &isJump, bool &isFall, float &skorostp
     for (int i = 0; i < recs.size(); i++)
         {
             recs[i].first.x -= 3;
+            recs[i].first.y = 600 + (sin(recs[i].first.x*0.01))*100;
             if (!recs[i].second && recs[i].first.x + REC_WIDTH < player.x)
             {
                 score++;
